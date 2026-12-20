@@ -4,6 +4,12 @@ import json
 
 from pathlib import Path
 from src.predict import predict_waste
+# Page configuration
+st.set_page_config(
+    page_title="Smart Food Waste Prediction",
+    page_icon="🍽️",
+    layout="centered"
+)
 
 # Find the project folder
 BASE_DIR = Path(__file__).resolve().parent
@@ -80,12 +86,7 @@ col4.metric(
 
 st.divider()
 
-# Page configuration
-st.set_page_config(
-    page_title="Smart Food Waste Prediction",
-    page_icon="🍽️",
-    layout="centered"
-)
+
 
 
 # Application title
@@ -195,6 +196,13 @@ if st.button("Predict Food Waste"):
             "Trained model not found. "
             "Please run src/train.py first."
         )
+    except ValueError as e:
+
+        st.error(f"Invalid input: {e}")
+
+    except Exception as e:
+
+        st.error(f"Prediction failed: {e}")
 
 # Food waste by meal type
 st.subheader("Average Food Waste by Meal Type")
