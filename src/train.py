@@ -130,7 +130,13 @@ for name, model in models.items():
         best_mae = mae
         best_model = pipeline
         best_model_name = name
+# Display model comparison
+results_df = pd.DataFrame(results)
 
+results_df = results_df.sort_values(by="MAE")
+
+print("\nModel Comparison:")
+print(results_df.to_string(index=False))
 
 # Save the best model
 joblib.dump(best_model, MODEL_PATH)
